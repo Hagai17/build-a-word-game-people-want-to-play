@@ -1,0 +1,97 @@
+/* styles.css — the codebook look of ACROSTIC.
+   Deep ink blue, detective's amber, parchment cards. System fonts only, no network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #141a2e radial-gradient(1100px 600px at 50% -10%, #2a3358 0%, #141a2e 60%);
+  color: #f4eedd;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#app { max-width: 920px; margin: 0 auto; padding: 18px 20px 28px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- header bar ---- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: 2px; color: #f2c14e; }
+.brandmark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: #f2c14e; color: #241a05; font-size: 22px; }
+.purse { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; }
+.purse .score { background: #2a3358; border: 1px solid #4a5590; border-radius: 999px; padding: 5px 12px; }
+.purse .round { color: #cfc6f5; font-weight: 600; }
+
+/* ---- cards ---- */
+.card { background: #fff6d8; color: #241f3a; border-radius: 16px; padding: 20px 22px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 26px; }
+.card p { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+
+/* ---- start screen ---- */
+.hero { text-align: center; padding: 26px 26px 22px; }
+.hero h1 { font-family: Georgia, serif; font-size: 54px; line-height: 1.05; margin: 4px 0 6px; color: #241f3a; letter-spacing: 6px; }
+.hero .tagline { font-size: 19px; color: #5b4d8a; margin: 0 0 14px; font-style: italic; }
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; text-align: left; margin: 14px 0; }
+.step { background: #fff; border: 1px solid #e5d9ae; border-radius: 12px; padding: 12px 14px; }
+.step b { display: block; font-size: 15px; margin-bottom: 4px; color: #241f3a; }
+.step span { font-size: 14px; line-height: 1.4; color: #4c4468; }
+.controls { font-size: 14px; color: #5b4d8a; margin: 10px 0 16px; }
+.controls b { color: #241f3a; }
+.bigbtn { font: inherit; font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #241a05; background: #f2c14e; border: none; border-radius: 12px; padding: 14px 38px; cursor: pointer; box-shadow: 0 4px 0 #b8860b; }
+.bigbtn:hover { background: #ffd25e; }
+.bigbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b8860b; }
+.sample { margin-top: 16px; font-size: 14px; color: #5b4d8a; }
+.sample .tiles { justify-content: center; margin-top: 6px; }
+
+/* ---- play screen ---- */
+.clue { font-family: Georgia, serif; font-size: 23px; line-height: 1.35; text-align: center; margin: 2px 0 4px; }
+.clue small { display: block; font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 2px; color: #8a7fb8; margin-bottom: 4px; }
+.tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 6px; }
+.tile { width: 52px; height: 60px; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 34px; font-weight: 700; border-radius: 10px; background: #fff; border: 2px solid #d9c98f; color: #241f3a; }
+.tile.revealed { background: #f2c14e; border-color: #b8860b; color: #241a05; }
+.tile.hidden { background: transparent; border: 2px dashed #a99fd0; color: #a99fd0; font-size: 28px; }
+.secret-strip { margin: 4px 0 14px; }
+.clues { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 12px; }
+.cluerow { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e5d9ae; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.cluerow:hover { border-color: #b8860b; }
+.cluerow.active { border: 2px solid #b8860b; background: #fffbe8; padding: 8px 11px; }
+.cluerow.solved { background: #eef7e2; border-color: #9dc88a; cursor: default; }
+.cluenum { flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #2a3358; color: #ffe9a8; font-size: 14px; font-weight: 800; }
+.cluerow.solved .cluenum { background: #2c6b1f; color: #e2f5d8; }
+.cluetext { flex: 1; font-size: 15px; line-height: 1.35; }
+.clueblanks { flex: none; font-family: Georgia, serif; font-size: 17px; letter-spacing: 2px; color: #8a7fb8; font-weight: 700; }
+.cluerow.solved .clueblanks { color: #2c6b1f; letter-spacing: 1px; }
+.cluecheck { flex: none; font-size: 18px; color: #2c6b1f; font-weight: 800; }
+.answerrow, .guessrow { display: flex; gap: 10px; justify-content: center; margin: 10px 0 4px; }
+.answerrow input, .guessrow input { font: inherit; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; padding: 10px 12px; border-radius: 10px; border: 2px solid #d9c98f; background: #fff; color: #241f3a; }
+.answerrow input { width: 280px; }
+.guessrow input { width: 320px; font-size: 20px; letter-spacing: 3px; }
+.answerrow input:focus, .guessrow input:focus { outline: 3px solid #f2c14e; }
+.guessbtn, .skipbtn { font: inherit; font-size: 16px; font-weight: 800; border-radius: 10px; padding: 10px 18px; cursor: pointer; border: none; }
+.guessbtn { background: #2a3358; color: #ffe9a8; }
+.guessbtn:hover { background: #3a4480; }
+.guessbtn.secretbtn { background: #b8860b; color: #241a05; }
+.guessbtn.secretbtn:hover { background: #d9a41f; }
+.skipbtn { background: transparent; color: #8a7fb8; border: 2px solid #a99fd0; }
+.skipbtn:hover { color: #5b4d8a; border-color: #5b4d8a; }
+.banner { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 16px; font-weight: 600; border-radius: 10px; padding: 8px 14px; margin: 12px 0 0; }
+.banner.info { background: #eef0ff; color: #3a3180; }
+.banner.good { background: #e2f5d8; color: #2c6b1f; }
+.banner.bad { background: #ffe1de; color: #8f1d12; }
+.banner.warn { background: #fff1c4; color: #7a5b00; }
+.progress { display: flex; gap: 6px; justify-content: center; margin: 14px 0 0; }
+.progress .dot { width: 14px; height: 14px; border-radius: 50%; background: #cfc6f5; }
+.progress .dot.done { background: #f2c14e; }
+.progress .dot.current { background: #fff; box-shadow: 0 0 0 3px #f2c14e; }
+.progress .dot.skipped { background: #c96a5e; }
+.streakline { text-align: center; font-size: 14px; color: #cfc6f5; margin-top: 10px; font-weight: 700; letter-spacing: 1px; }
+.streakline b { color: #f2c14e; }
+
+/* ---- end screen ---- */
+.end { text-align: center; }
+.end h1 { font-family: Georgia, serif; font-size: 42px; margin: 4px 0; color: #241f3a; letter-spacing: 2px; }
+.end .rank { font-size: 22px; font-weight: 800; color: #8a6d1f; margin: 2px 0 10px; }
+.end .bigscore { font-family: Georgia, serif; font-size: 60px; font-weight: 700; color: #241f3a; line-height: 1; }
+.end .sub { font-size: 16px; color: #5b4d8a; margin: 4px 0 14px; }
+.results { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; margin: 6px 0 16px; }
+.results th { font-size: 12px; letter-spacing: 1px; color: #8a7fb8; padding: 6px 8px; border-bottom: 2px solid #e5d9ae; }
+.results td { padding: 7px 8px; border-bottom: 1px solid #efe6c2; }
+.results td.pts { text-align: right; font-weight: 700; }
+.results tr.skipped td { color: #a08a8a; }
